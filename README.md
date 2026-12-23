@@ -31,3 +31,16 @@ CourtBook is a web-based sports court booking system developed using PHP and Boo
 - Booking cart
 - Session and cookie management
 - Input validation and output escaping
+
+## Installation and Usage
+
+1. Copy the CourtBook project folder into the XAMPP htdocs directory.
+2. Start Apache in XAMPP.
+3. Open http://localhost/courtbook-18DIT25F1070/ in a web browser.
+4. Log in using one of the test accounts listed above.
+5. Select a court and submit a booking.
+6. View and manage bookings in the cart.
+
+## Screenshots
+
+The screenshots folder contains the screenshots for questions Q1(a) to Q1(f).
