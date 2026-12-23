@@ -28,10 +28,10 @@ $hours = '1';
 $errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $selectedCourt = trim((string) ($_POST['courtId'] ?? ''));
-    $selectedDate = trim((string) ($_POST['bookingDate'] ?? ''));
-    $startTime = trim((string) ($_POST['startTime'] ?? ''));
-    $hours = trim((string) ($_POST['hours'] ?? ''));
+    $selectedCourt = trim((string) filter_input(INPUT_POST, 'courtId'));
+    $selectedDate = trim((string) filter_input(INPUT_POST, 'bookingDate'));
+    $startTime = trim((string) filter_input(INPUT_POST, 'startTime'));
+    $hours = trim((string) filter_input(INPUT_POST, 'hours'));
 
     if (!isset($courts[$selectedCourt])) {
         $errors[] = 'Please select a valid court.';
@@ -53,6 +53,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($hourValue === false || $hourValue < 1 || $hourValue > 4) {
         $errors[] = 'Hours must be between 1 and 4.';
     }
+    
+    if (preg_match('/^(?:0[8-9]|1\d|2[01]):00$/', $startTime)
+        && isset($hourValue) && $hourValue !== false
+        && (int) $hourValue >= 1 && (int) $hourValue <= 4) {
+        $startHour = (int) substr($startTime, 0, 2);
+
+        if ($startHour + (int) $hourValue > 22) {
+            $errors[] = 'Booking must finish by 22:00.';
+            }
+        }
 
     if (!$errors) {
         try {
