@@ -16,6 +16,8 @@ require_once __DIR__ . '/src/Booking/FeeCalculator.php';
 
 use App\Booking\FeeCalculator;
 
+requireLogin();
+
 $courts = require __DIR__ . '/data/courts.php';
 
 $preferredCourt = $_COOKIE['preferred_court'] ?? '';
@@ -83,6 +85,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: cart.php');
             exit;
         } catch (InvalidArgumentException $exception) {
+            error_log(
+                '[' . date('Y-m-d H:i:s') . '] ' . $exception->getMessage() . PHP_EOL,
+                3,
+                LOG_FILE
+            );
+
             $errors[] = $exception->getMessage();
         }
     }
