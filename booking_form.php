@@ -61,8 +61,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($startHour + (int) $hourValue > 22) {
             $errors[] = 'Booking must finish by 22:00.';
-            }
         }
+    }
 
     if (!$errors) {
         try {
